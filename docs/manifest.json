@@ -1,0 +1,99 @@
+{
+  "id": "org.screenroom.catalogs",
+  "version": "3.0.0",
+  "name": "Screenroom",
+  "description": "Hand-picked movie and TV catalogs plus weekly new and popular picks.",
+  "resources": [
+    "catalog"
+  ],
+  "types": [
+    "movie",
+    "series"
+  ],
+  "catalogs": [
+    {
+      "id": "movies-for-tonight",
+      "name": "Movies for Tonight",
+      "type": "movie",
+      "extra": []
+    },
+    {
+      "id": "shows-worth-starting",
+      "name": "Shows Worth Starting",
+      "type": "series",
+      "extra": []
+    },
+    {
+      "id": "short-episodes",
+      "name": "Short Episodes",
+      "type": "series",
+      "extra": []
+    },
+    {
+      "id": "family-movies",
+      "name": "Family Movies",
+      "type": "movie",
+      "extra": []
+    },
+    {
+      "id": "new-movies-to-watch",
+      "name": "New Movies to Watch",
+      "type": "movie",
+      "extra": []
+    },
+    {
+      "id": "popular-shows",
+      "name": "Popular Shows",
+      "type": "series",
+      "extra": []
+    },
+    {
+      "id": "action-movies",
+      "name": "Action Movies",
+      "type": "movie",
+      "extra": []
+    },
+    {
+      "id": "comedy-movies",
+      "name": "Comedy Movies",
+      "type": "movie",
+      "extra": []
+    },
+    {
+      "id": "comedy-shows",
+      "name": "Comedy Shows",
+      "type": "series",
+      "extra": []
+    },
+    {
+      "id": "thriller-movies",
+      "name": "Thriller Movies",
+      "type": "movie",
+      "extra": []
+    },
+    {
+      "id": "thriller-shows",
+      "name": "Thriller Shows",
+      "type": "series",
+      "extra": []
+    },
+    {
+      "id": "sci-fi-movies",
+      "name": "Sci-Fi Movies",
+      "type": "movie",
+      "extra": []
+    },
+    {
+      "id": "sci-fi-shows",
+      "name": "Sci-Fi Shows",
+      "type": "series",
+      "extra": []
+    },
+    {
+      "id": "horror-movies",
+      "name": "Horror Movies",
+      "type": "movie",
+      "extra": []
+    }
+  ]
+}

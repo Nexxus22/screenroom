@@ -1,0 +1,241 @@
+[
+  {
+    "id": "screenroom-browse",
+    "title": "Browse by Genre",
+    "pinToTop": false,
+    "focusGlowEnabled": false,
+    "viewMode": "TABBED_GRID",
+    "showAllTab": false,
+    "folders": [
+      {
+        "id": "screenroom-action",
+        "title": "Action",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "coverImageUrl": "https://nexxus22.github.io/screenroom/covers/action.jpg",
+        "sources": [
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "action-movies",
+            "genre": ""
+          },
+          {
+            "provider": "addon",
+            "addonId": "com.linvo.cinemeta",
+            "type": "movie",
+            "catalogId": "top",
+            "genre": "Action"
+          }
+        ],
+        "catalogSources": [
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "action-movies",
+            "genre": ""
+          },
+          {
+            "addonId": "com.linvo.cinemeta",
+            "type": "movie",
+            "catalogId": "top",
+            "genre": "Action"
+          }
+        ]
+      },
+      {
+        "id": "screenroom-comedy",
+        "title": "Comedy",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "coverImageUrl": "https://nexxus22.github.io/screenroom/covers/comedy.jpg",
+        "sources": [
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "comedy-movies",
+            "genre": ""
+          },
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "series",
+            "catalogId": "comedy-shows",
+            "genre": ""
+          },
+          {
+            "provider": "addon",
+            "addonId": "com.linvo.cinemeta",
+            "type": "movie",
+            "catalogId": "top",
+            "genre": "Comedy"
+          }
+        ],
+        "catalogSources": [
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "comedy-movies",
+            "genre": ""
+          },
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "series",
+            "catalogId": "comedy-shows",
+            "genre": ""
+          },
+          {
+            "addonId": "com.linvo.cinemeta",
+            "type": "movie",
+            "catalogId": "top",
+            "genre": "Comedy"
+          }
+        ]
+      },
+      {
+        "id": "screenroom-thriller",
+        "title": "Thriller",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "coverImageUrl": "https://nexxus22.github.io/screenroom/covers/thriller.jpg",
+        "sources": [
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "thriller-movies",
+            "genre": ""
+          },
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "series",
+            "catalogId": "thriller-shows",
+            "genre": ""
+          },
+          {
+            "provider": "addon",
+            "addonId": "com.linvo.cinemeta",
+            "type": "movie",
+            "catalogId": "top",
+            "genre": "Thriller"
+          }
+        ],
+        "catalogSources": [
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "thriller-movies",
+            "genre": ""
+          },
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "series",
+            "catalogId": "thriller-shows",
+            "genre": ""
+          },
+          {
+            "addonId": "com.linvo.cinemeta",
+            "type": "movie",
+            "catalogId": "top",
+            "genre": "Thriller"
+          }
+        ]
+      },
+      {
+        "id": "screenroom-sci-fi",
+        "title": "Sci-Fi",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "coverImageUrl": "https://nexxus22.github.io/screenroom/covers/sci-fi.jpg",
+        "sources": [
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "sci-fi-movies",
+            "genre": ""
+          },
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "series",
+            "catalogId": "sci-fi-shows",
+            "genre": ""
+          },
+          {
+            "provider": "addon",
+            "addonId": "com.linvo.cinemeta",
+            "type": "movie",
+            "catalogId": "top",
+            "genre": "Sci-Fi"
+          }
+        ],
+        "catalogSources": [
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "sci-fi-movies",
+            "genre": ""
+          },
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "series",
+            "catalogId": "sci-fi-shows",
+            "genre": ""
+          },
+          {
+            "addonId": "com.linvo.cinemeta",
+            "type": "movie",
+            "catalogId": "top",
+            "genre": "Sci-Fi"
+          }
+        ]
+      },
+      {
+        "id": "screenroom-horror",
+        "title": "Horror",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "coverImageUrl": "https://nexxus22.github.io/screenroom/covers/horror.jpg",
+        "sources": [
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "horror-movies",
+            "genre": ""
+          },
+          {
+            "provider": "addon",
+            "addonId": "com.linvo.cinemeta",
+            "type": "movie",
+            "catalogId": "top",
+            "genre": "Horror"
+          }
+        ],
+        "catalogSources": [
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "horror-movies",
+            "genre": ""
+          },
+          {
+            "addonId": "com.linvo.cinemeta",
+            "type": "movie",
+            "catalogId": "top",
+            "genre": "Horror"
+          }
+        ]
+      }
+    ]
+  }
+]
