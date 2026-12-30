@@ -1,6 +1,6 @@
 {
   "id": "org.screenroom.catalogs",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "name": "Screenroom",
   "description": "Hand-picked movie and TV catalogs plus weekly new and popular picks.",
   "resources": [
@@ -94,6 +94,41 @@
       "name": "Horror Movies",
       "type": "movie",
       "extra": []
+    },
+    {
+      "id": "popular-action",
+      "name": "Popular Action",
+      "type": "movie",
+      "extra": [],
+      "showInHome": false
+    },
+    {
+      "id": "popular-comedy",
+      "name": "Popular Comedy",
+      "type": "movie",
+      "extra": [],
+      "showInHome": false
+    },
+    {
+      "id": "popular-thriller",
+      "name": "Popular Thriller",
+      "type": "movie",
+      "extra": [],
+      "showInHome": false
+    },
+    {
+      "id": "popular-sci-fi",
+      "name": "Popular Sci-Fi",
+      "type": "movie",
+      "extra": [],
+      "showInHome": false
+    },
+    {
+      "id": "popular-horror",
+      "name": "Popular Horror",
+      "type": "movie",
+      "extra": [],
+      "showInHome": false
     }
   ]
 }

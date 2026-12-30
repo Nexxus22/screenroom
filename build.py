@@ -11,7 +11,6 @@ DOCS = ROOT / "docs"
 # Change this to the HTTPS URL serving docs/, with no trailing slash.
 BASE = "https://nexxus22.github.io/screenroom"
 ADDON = "org.screenroom.catalogs"
-CINEMETA = "com.linvo.cinemeta"
 GENRES = [
     ("action", "Action", False),
     ("comedy", "Comedy", True),
@@ -34,6 +33,9 @@ for slug, title, shows in GENRES:
     FOLDER_TABS.append((f"{slug}-movies", f"{title} Movies", "movie"))
     if shows:
         FOLDER_TABS.append((f"{slug}-shows", f"{title} Shows", "series"))
+
+# Weekly genre lists, used inside the folders only (never as Home rows).
+POPULAR = [(f"popular-{slug}", f"Popular {title}", "movie", title) for slug, title, _ in GENRES]
 
 PICKS = json.loads((ROOT / "picks.json").read_text(encoding="utf-8"))
 # A Monday anchor gives a continuous ISO-week index across ISO year boundaries.
@@ -110,7 +112,7 @@ def collections():
         tabs = [source(ADDON, "movie", f"{slug}-movies")]
         if shows:
             tabs.append(source(ADDON, "series", f"{slug}-shows"))
-        tabs.append(source(CINEMETA, "movie", "top", title))
+        tabs.append(source(ADDON, "movie", f"popular-{slug}"))
         folders.append(folder(slug, title, tabs))
     return [collection("browse", "Browse by Genre", folders)]
 
@@ -150,7 +152,9 @@ def publish_json(outputs):
 def catalog_specs():
     catalogs = HOME + FRESH + FOLDER_TABS
     return [{"id": slug, "name": title, "type": kind, "extra": []}
-            for slug, title, kind in catalogs]
+            for slug, title, kind in catalogs] + [
+        {"id": slug, "name": title, "type": kind, "extra": [], "showInHome": False}
+        for slug, title, kind, _ in POPULAR]
 
 
 def catalog_path(kind, slug):
@@ -168,7 +172,7 @@ def main():
             or url.query or url.fragment or BASE.endswith("/")):
         raise SystemExit("BASE must be a public HTTPS directory URL with no trailing slash.")
     manifest = {
-        "id": ADDON, "version": "3.0.0", "name": "Screenroom",
+        "id": ADDON, "version": "3.1.0", "name": "Screenroom",
         "description": "Hand-picked movie and TV catalogs plus weekly new and popular picks.",
         "resources": ["catalog"], "types": ["movie", "series"],
         "catalogs": catalog_specs(),

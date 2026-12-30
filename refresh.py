@@ -7,7 +7,7 @@ import time
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-from build import FRESH, ROOT, catalog_path, curated_catalogs, home_pool_ids, preview, publish_json
+from build import FRESH, POPULAR, ROOT, catalog_path, curated_catalogs, home_pool_ids, preview, publish_json
 from posters import add_ratings
 
 CINEMETA_URL = "https://v3-cinemeta.strem.io"
@@ -151,6 +151,25 @@ def collect_series(today, seen):
     return selections
 
 
+def collect_genre(genre, today):
+    """Popular released movies in one genre, in Cinemeta's order."""
+    selections = []
+    for meta in fetch(f"/catalog/movie/top/genre={genre}.json")["metas"]:
+        imdb_id = meta.get("id") or ""
+        released = release_date(meta.get("released"))
+        year = re.match(r"\d{4}", str(meta.get("releaseInfo") or ""))
+        text = " ".join((meta.get("name") or "", meta.get("description") or ""))
+        try:
+            rating = float(meta.get("imdbRating") or 0)
+        except (TypeError, ValueError):
+            continue
+        if (re.fullmatch(r"tt\d{7,}", imdb_id) and imdb_id not in EXCLUDED
+                and meta.get("name") and year and released and released <= today
+                and rating >= 6 and not ADULT_TEXT.search(text)):
+            selections.append(preview(imdb_id, meta["name"], "movie", int(year[0])))
+    return selections
+
+
 def main():
     today = datetime.now(timezone.utc).date()
     try:
@@ -161,6 +180,11 @@ def main():
         for (slug, _, kind), entries, minimum in zip(
                 FRESH, (movies, shows), (MOVIE_MIN_RESULTS, MIN_RESULTS)):
             if len(entries) < minimum:
+                raise ValueError(f"{slug} had only {len(entries)} eligible titles")
+            pending[catalog_path(kind, slug)] = {"metas": entries}
+        for slug, _, kind, genre in POPULAR:
+            entries = collect_genre(genre, today)
+            if len(entries) < MIN_RESULTS:
                 raise ValueError(f"{slug} had only {len(entries)} eligible titles")
             pending[catalog_path(kind, slug)] = {"metas": entries}
         add_ratings(pending)
