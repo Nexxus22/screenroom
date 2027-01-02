@@ -132,6 +132,8 @@ def collections():
         tabs = [source(ADDON, "movie", f"{slug}-movies")]
         if shows:
             tabs.append(source(ADDON, "series", f"{slug}-shows"))
+        if slug in {genre[0] for genre in GENRES}:
+            tabs.append(source(ADDON, "movie", f"popular-{slug}"))
         folders.append(folder(slug, title, tabs))
     return [collection("browse", "Browse by Genre", folders)]
 

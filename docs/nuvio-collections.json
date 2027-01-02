@@ -21,6 +21,13 @@
             "type": "movie",
             "catalogId": "action-movies",
             "genre": ""
+          },
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "popular-action",
+            "genre": ""
           }
         ],
         "catalogSources": [
@@ -28,6 +35,12 @@
             "addonId": "org.screenroom.catalogs",
             "type": "movie",
             "catalogId": "action-movies",
+            "genre": ""
+          },
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "popular-action",
             "genre": ""
           }
         ]
@@ -53,6 +66,13 @@
             "type": "series",
             "catalogId": "comedy-shows",
             "genre": ""
+          },
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "popular-comedy",
+            "genre": ""
           }
         ],
         "catalogSources": [
@@ -66,6 +86,12 @@
             "addonId": "org.screenroom.catalogs",
             "type": "series",
             "catalogId": "comedy-shows",
+            "genre": ""
+          },
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "popular-comedy",
             "genre": ""
           }
         ]
@@ -91,6 +117,13 @@
             "type": "series",
             "catalogId": "thriller-shows",
             "genre": ""
+          },
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "popular-thriller",
+            "genre": ""
           }
         ],
         "catalogSources": [
@@ -104,6 +137,12 @@
             "addonId": "org.screenroom.catalogs",
             "type": "series",
             "catalogId": "thriller-shows",
+            "genre": ""
+          },
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "popular-thriller",
             "genre": ""
           }
         ]
@@ -129,6 +168,13 @@
             "type": "series",
             "catalogId": "sci-fi-shows",
             "genre": ""
+          },
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "popular-sci-fi",
+            "genre": ""
           }
         ],
         "catalogSources": [
@@ -142,6 +188,12 @@
             "addonId": "org.screenroom.catalogs",
             "type": "series",
             "catalogId": "sci-fi-shows",
+            "genre": ""
+          },
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "popular-sci-fi",
             "genre": ""
           }
         ]
@@ -160,6 +212,13 @@
             "type": "movie",
             "catalogId": "horror-movies",
             "genre": ""
+          },
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "popular-horror",
+            "genre": ""
           }
         ],
         "catalogSources": [
@@ -167,6 +226,12 @@
             "addonId": "org.screenroom.catalogs",
             "type": "movie",
             "catalogId": "horror-movies",
+            "genre": ""
+          },
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "popular-horror",
             "genre": ""
           }
         ]
