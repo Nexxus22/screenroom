@@ -3,6 +3,7 @@ name: Refresh catalogs and publish Pages
 on:
   schedule:
     - cron: '24 5 * * 1'
+    - cron: '24 5 * * 0,2-6'
   workflow_dispatch:
   push:
     branches: [main]
@@ -26,13 +27,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Refresh Popular on Streaming
+        continue-on-error: true
+        run: python streaming.py
       - name: Rotate Home picks and refresh current catalogs
+        if: github.event_name != 'schedule' || github.event.schedule == '24 5 * * 1'
         run: python refresh.py
       - name: Commit catalog changes
         run: |
           git add -- docs/catalog cache-posters.json
           if ! git diff --cached --quiet; then
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Rotate Screenroom Home and refresh current catalogs'
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh Screenroom catalogs'
             git push origin HEAD:main
           fi
       - uses: actions/upload-pages-artifact@v3

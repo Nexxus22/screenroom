@@ -28,6 +28,7 @@ FRESH = [
     ("new-movies-to-watch", "New Movies to Watch", "movie"),
     ("popular-shows", "Popular Shows", "series"),
 ]
+STREAMING = ("streaming", "Popular on Streaming", "all")
 FOLDER_TABS = []
 for slug, title, shows in GENRES:
     FOLDER_TABS.append((f"{slug}-movies", f"{title} Movies", "movie"))
@@ -154,7 +155,8 @@ def catalog_specs():
     return [{"id": slug, "name": title, "type": kind, "extra": []}
             for slug, title, kind in catalogs] + [
         {"id": slug, "name": title, "type": kind, "extra": [], "showInHome": False}
-        for slug, title, kind, _ in POPULAR]
+        for slug, title, kind, _ in POPULAR] + [
+        {"id": STREAMING[0], "name": STREAMING[1], "type": STREAMING[2], "extra": []}]
 
 
 def catalog_path(kind, slug):
@@ -172,9 +174,9 @@ def main():
             or url.query or url.fragment or BASE.endswith("/")):
         raise SystemExit("BASE must be a public HTTPS directory URL with no trailing slash.")
     manifest = {
-        "id": ADDON, "version": "3.1.0", "name": "Screenroom",
+        "id": ADDON, "version": "3.2.0", "name": "Screenroom",
         "description": "Hand-picked movie and TV catalogs plus weekly new and popular picks.",
-        "resources": ["catalog"], "types": ["movie", "series"],
+        "resources": ["catalog"], "types": ["movie", "series", STREAMING[2]],
         "catalogs": catalog_specs(),
     }
     outputs = curated_catalogs(datetime.now(timezone.utc).date())

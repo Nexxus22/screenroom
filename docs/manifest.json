@@ -1,6 +1,6 @@
 {
   "id": "org.screenroom.catalogs",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "name": "Screenroom",
   "description": "Hand-picked movie and TV catalogs plus weekly new and popular picks.",
   "resources": [
@@ -8,7 +8,8 @@
   ],
   "types": [
     "movie",
-    "series"
+    "series",
+    "all"
   ],
   "catalogs": [
     {
@@ -129,6 +130,12 @@
       "type": "movie",
       "extra": [],
       "showInHome": false
+    },
+    {
+      "id": "streaming",
+      "name": "Popular on Streaming",
+      "type": "all",
+      "extra": []
     }
   ]
 }
