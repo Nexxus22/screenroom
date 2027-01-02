@@ -89,14 +89,6 @@
       "releaseInfo": "2021"
     },
     {
-      "id": "tt31938062",
-      "type": "series",
-      "name": "The Pitt",
-      "poster": "https://api.ratingposterdb.com/t0-free-rpdb-rounded-blocks/imdb/poster-default/tt31938062.jpg",
-      "posterShape": "poster",
-      "releaseInfo": "2025"
-    },
-    {
       "id": "tt13016388",
       "type": "series",
       "name": "3 Body Problem",
@@ -157,6 +149,14 @@
       "type": "series",
       "name": "Silo",
       "poster": "https://api.ratingposterdb.com/t0-free-rpdb-rounded-blocks/imdb/poster-default/tt14688458.jpg",
+      "posterShape": "poster",
+      "releaseInfo": "2023"
+    },
+    {
+      "id": "tt12324366",
+      "type": "series",
+      "name": "Percy Jackson and the Olympians",
+      "poster": "https://api.ratingposterdb.com/t0-free-rpdb-rounded-blocks/imdb/poster-default/tt12324366.jpg",
       "posterShape": "poster",
       "releaseInfo": "2023"
     }

@@ -21,13 +21,6 @@
             "type": "movie",
             "catalogId": "action-movies",
             "genre": ""
-          },
-          {
-            "provider": "addon",
-            "addonId": "org.screenroom.catalogs",
-            "type": "movie",
-            "catalogId": "popular-action",
-            "genre": ""
           }
         ],
         "catalogSources": [
@@ -35,12 +28,6 @@
             "addonId": "org.screenroom.catalogs",
             "type": "movie",
             "catalogId": "action-movies",
-            "genre": ""
-          },
-          {
-            "addonId": "org.screenroom.catalogs",
-            "type": "movie",
-            "catalogId": "popular-action",
             "genre": ""
           }
         ]
@@ -66,13 +53,6 @@
             "type": "series",
             "catalogId": "comedy-shows",
             "genre": ""
-          },
-          {
-            "provider": "addon",
-            "addonId": "org.screenroom.catalogs",
-            "type": "movie",
-            "catalogId": "popular-comedy",
-            "genre": ""
           }
         ],
         "catalogSources": [
@@ -86,12 +66,6 @@
             "addonId": "org.screenroom.catalogs",
             "type": "series",
             "catalogId": "comedy-shows",
-            "genre": ""
-          },
-          {
-            "addonId": "org.screenroom.catalogs",
-            "type": "movie",
-            "catalogId": "popular-comedy",
             "genre": ""
           }
         ]
@@ -117,13 +91,6 @@
             "type": "series",
             "catalogId": "thriller-shows",
             "genre": ""
-          },
-          {
-            "provider": "addon",
-            "addonId": "org.screenroom.catalogs",
-            "type": "movie",
-            "catalogId": "popular-thriller",
-            "genre": ""
           }
         ],
         "catalogSources": [
@@ -137,12 +104,6 @@
             "addonId": "org.screenroom.catalogs",
             "type": "series",
             "catalogId": "thriller-shows",
-            "genre": ""
-          },
-          {
-            "addonId": "org.screenroom.catalogs",
-            "type": "movie",
-            "catalogId": "popular-thriller",
             "genre": ""
           }
         ]
@@ -168,13 +129,6 @@
             "type": "series",
             "catalogId": "sci-fi-shows",
             "genre": ""
-          },
-          {
-            "provider": "addon",
-            "addonId": "org.screenroom.catalogs",
-            "type": "movie",
-            "catalogId": "popular-sci-fi",
-            "genre": ""
           }
         ],
         "catalogSources": [
@@ -188,12 +142,6 @@
             "addonId": "org.screenroom.catalogs",
             "type": "series",
             "catalogId": "sci-fi-shows",
-            "genre": ""
-          },
-          {
-            "addonId": "org.screenroom.catalogs",
-            "type": "movie",
-            "catalogId": "popular-sci-fi",
             "genre": ""
           }
         ]
@@ -212,13 +160,6 @@
             "type": "movie",
             "catalogId": "horror-movies",
             "genre": ""
-          },
-          {
-            "provider": "addon",
-            "addonId": "org.screenroom.catalogs",
-            "type": "movie",
-            "catalogId": "popular-horror",
-            "genre": ""
           }
         ],
         "catalogSources": [
@@ -227,11 +168,106 @@
             "type": "movie",
             "catalogId": "horror-movies",
             "genre": ""
+          }
+        ]
+      },
+      {
+        "id": "screenroom-drama",
+        "title": "Drama",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "coverImageUrl": "https://nexxus22.github.io/screenroom/covers/drama.jpg",
+        "sources": [
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "drama-movies",
+            "genre": ""
           },
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "series",
+            "catalogId": "drama-shows",
+            "genre": ""
+          }
+        ],
+        "catalogSources": [
           {
             "addonId": "org.screenroom.catalogs",
             "type": "movie",
-            "catalogId": "popular-horror",
+            "catalogId": "drama-movies",
+            "genre": ""
+          },
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "series",
+            "catalogId": "drama-shows",
+            "genre": ""
+          }
+        ]
+      },
+      {
+        "id": "screenroom-romance",
+        "title": "Romance",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "coverImageUrl": "https://nexxus22.github.io/screenroom/covers/romance.jpg",
+        "sources": [
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "romance-movies",
+            "genre": ""
+          }
+        ],
+        "catalogSources": [
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "romance-movies",
+            "genre": ""
+          }
+        ]
+      },
+      {
+        "id": "screenroom-documentary",
+        "title": "Documentary",
+        "tileShape": "LANDSCAPE",
+        "hideTitle": true,
+        "focusGifEnabled": false,
+        "coverImageUrl": "https://nexxus22.github.io/screenroom/covers/documentary.jpg",
+        "sources": [
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "documentary-movies",
+            "genre": ""
+          },
+          {
+            "provider": "addon",
+            "addonId": "org.screenroom.catalogs",
+            "type": "series",
+            "catalogId": "documentary-shows",
+            "genre": ""
+          }
+        ],
+        "catalogSources": [
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "movie",
+            "catalogId": "documentary-movies",
+            "genre": ""
+          },
+          {
+            "addonId": "org.screenroom.catalogs",
+            "type": "series",
+            "catalogId": "documentary-shows",
             "genre": ""
           }
         ]

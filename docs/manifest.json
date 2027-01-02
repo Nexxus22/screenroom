@@ -1,8 +1,8 @@
 {
   "id": "org.screenroom.catalogs",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "name": "Screenroom",
-  "description": "Hand-picked movie and TV catalogs plus weekly new and popular picks.",
+  "description": "Hand-picked movie and TV catalogs, checked home releases and daily U.S. service charts.",
   "resources": [
     "catalog"
   ],
@@ -46,55 +46,64 @@
       "id": "popular-shows",
       "name": "Popular Shows",
       "type": "series",
-      "extra": []
+      "extra": [],
+      "showInHome": false
     },
     {
       "id": "action-movies",
       "name": "Action Movies",
       "type": "movie",
-      "extra": []
+      "extra": [],
+      "showInHome": false
     },
     {
       "id": "comedy-movies",
       "name": "Comedy Movies",
       "type": "movie",
-      "extra": []
+      "extra": [],
+      "showInHome": false
     },
     {
       "id": "comedy-shows",
       "name": "Comedy Shows",
       "type": "series",
-      "extra": []
+      "extra": [],
+      "showInHome": false
     },
     {
       "id": "thriller-movies",
       "name": "Thriller Movies",
       "type": "movie",
-      "extra": []
+      "extra": [],
+      "showInHome": false
     },
     {
       "id": "thriller-shows",
       "name": "Thriller Shows",
       "type": "series",
-      "extra": []
+      "extra": [],
+      "showInHome": false
     },
     {
       "id": "sci-fi-movies",
       "name": "Sci-Fi Movies",
       "type": "movie",
-      "extra": []
+      "extra": [],
+      "showInHome": false
     },
     {
       "id": "sci-fi-shows",
       "name": "Sci-Fi Shows",
       "type": "series",
-      "extra": []
+      "extra": [],
+      "showInHome": false
     },
     {
       "id": "horror-movies",
       "name": "Horror Movies",
       "type": "movie",
-      "extra": []
+      "extra": [],
+      "showInHome": false
     },
     {
       "id": "popular-action",
@@ -135,6 +144,60 @@
       "id": "streaming",
       "name": "Popular on Streaming",
       "type": "all",
+      "extra": [],
+      "showInHome": false
+    },
+    {
+      "id": "popular-movies-america",
+      "name": "Popular Movies in America",
+      "type": "movie",
+      "extra": []
+    },
+    {
+      "id": "popular-shows-america",
+      "name": "Popular Shows in America",
+      "type": "series",
+      "extra": []
+    },
+    {
+      "id": "drama-movies",
+      "name": "Drama Movies",
+      "type": "movie",
+      "extra": [],
+      "showInHome": false
+    },
+    {
+      "id": "drama-shows",
+      "name": "Drama Shows",
+      "type": "series",
+      "extra": [],
+      "showInHome": false
+    },
+    {
+      "id": "romance-movies",
+      "name": "Romance Movies",
+      "type": "movie",
+      "extra": [],
+      "showInHome": false
+    },
+    {
+      "id": "documentary-movies",
+      "name": "Documentary Movies",
+      "type": "movie",
+      "extra": [],
+      "showInHome": false
+    },
+    {
+      "id": "documentary-shows",
+      "name": "Documentary Shows",
+      "type": "series",
+      "extra": [],
+      "showInHome": false
+    },
+    {
+      "id": "theaters",
+      "name": "Now in Theaters",
+      "type": "movie",
       "extra": []
     }
   ]

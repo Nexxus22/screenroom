@@ -2,9 +2,10 @@
 from datetime import date, datetime, timezone
 import json
 import os
-from tempfile import TemporaryDirectory
+from contextlib import ExitStack
 from pathlib import Path
 from urllib.parse import urlsplit
+from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
@@ -18,6 +19,11 @@ GENRES = [
     ("sci-fi", "Sci-Fi", True),
     ("horror", "Horror", False),
 ]
+NEW_GENRES = [
+    ("drama", "Drama", True),
+    ("romance", "Romance", False),
+    ("documentary", "Documentary", True),
+]
 HOME = [
     ("movies-for-tonight", "Movies for Tonight", "movie"),
     ("shows-worth-starting", "Shows Worth Starting", "series"),
@@ -29,11 +35,24 @@ FRESH = [
     ("popular-shows", "Popular Shows", "series"),
 ]
 STREAMING = ("streaming", "Popular on Streaming", "all")
-FOLDER_TABS = []
-for slug, title, shows in GENRES:
-    FOLDER_TABS.append((f"{slug}-movies", f"{title} Movies", "movie"))
-    if shows:
-        FOLDER_TABS.append((f"{slug}-shows", f"{title} Shows", "series"))
+CHARTS = [
+    ("popular-movies-america", "Popular Movies in America", "movie"),
+    ("popular-shows-america", "Popular Shows in America", "series"),
+]
+THEATERS = ("theaters", "Now in Theaters", "movie")
+
+
+def folder_tabs(genres):
+    tabs = []
+    for slug, title, shows in genres:
+        tabs.append((f"{slug}-movies", f"{title} Movies", "movie"))
+        if shows:
+            tabs.append((f"{slug}-shows", f"{title} Shows", "series"))
+    return tabs
+
+
+FOLDER_TABS = folder_tabs(GENRES)
+NEW_FOLDER_TABS = folder_tabs(NEW_GENRES)
 
 # Weekly genre lists, used inside the folders only (never as Home rows).
 POPULAR = [(f"popular-{slug}", f"Popular {title}", "movie", title) for slug, title, _ in GENRES]
@@ -78,7 +97,7 @@ def curated_catalogs(day):
     selected = weekly_picks(day) | PICKS["folders"]
     return {catalog_path(kind, slug): {"metas": [preview(*pick[:2], kind, pick[2])
                                                 for pick in selected[slug]]}
-            for slug, _, kind in HOME + FOLDER_TABS}
+            for slug, _, kind in HOME + FOLDER_TABS + NEW_FOLDER_TABS}
 
 
 def poster(imdb_id):
@@ -109,30 +128,32 @@ def collection(slug, title, folders):
 
 def collections():
     folders = []
-    for slug, title, shows in GENRES:
+    for slug, title, shows in GENRES + NEW_GENRES:
         tabs = [source(ADDON, "movie", f"{slug}-movies")]
         if shows:
             tabs.append(source(ADDON, "series", f"{slug}-shows"))
-        tabs.append(source(ADDON, "movie", f"popular-{slug}"))
         folders.append(folder(slug, title, tabs))
     return [collection("browse", "Browse by Genre", folders)]
 
 
 def publish_json(outputs):
     """Stage every write before replacing any file, and roll back on write errors."""
-    with TemporaryDirectory(prefix=".screenroom-", dir=DOCS.parent) as directory:
+    with ExitStack() as cleanup:
         pending = []
-        for index, (path, value) in enumerate(outputs.items()):
+        for path, value in outputs.items():
             content = (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
             previous = path.read_bytes() if path.exists() else None
             if previous == content:
                 continue
             path.parent.mkdir(parents=True, exist_ok=True)
-            stage = Path(directory) / str(index)
+            # Sibling files inherit the destination directory's permissions on Windows.
+            stage = path.with_name(f".screenroom-{uuid4().hex}")
+            cleanup.callback(stage.unlink, missing_ok=True)
             stage.write_bytes(content)
             backup = None
             if previous is not None:
                 backup = stage.with_suffix(".bak")
+                cleanup.callback(backup.unlink, missing_ok=True)
                 backup.write_bytes(previous)
             pending.append((path, stage, backup))
         replaced = []
@@ -151,12 +172,12 @@ def publish_json(outputs):
 
 
 def catalog_specs():
-    catalogs = HOME + FRESH + FOLDER_TABS
-    return [{"id": slug, "name": title, "type": kind, "extra": []}
-            for slug, title, kind in catalogs] + [
-        {"id": slug, "name": title, "type": kind, "extra": [], "showInHome": False}
-        for slug, title, kind, _ in POPULAR] + [
-        {"id": STREAMING[0], "name": STREAMING[1], "type": STREAMING[2], "extra": []}]
+    public = {slug for slug, _, _ in HOME + FRESH[:1] + CHARTS + [THEATERS]}
+    catalogs = (HOME + FRESH + FOLDER_TABS + [(s, n, k) for s, n, k, _ in POPULAR]
+                + [STREAMING] + CHARTS + NEW_FOLDER_TABS + [THEATERS])
+    return [{"id": slug, "name": title, "type": kind, "extra": [],
+             **({} if slug in public else {"showInHome": False})}
+            for slug, title, kind in catalogs]
 
 
 def catalog_path(kind, slug):
@@ -174,8 +195,8 @@ def main():
             or url.query or url.fragment or BASE.endswith("/")):
         raise SystemExit("BASE must be a public HTTPS directory URL with no trailing slash.")
     manifest = {
-        "id": ADDON, "version": "3.2.0", "name": "Screenroom",
-        "description": "Hand-picked movie and TV catalogs plus weekly new and popular picks.",
+        "id": ADDON, "version": "3.3.0", "name": "Screenroom",
+        "description": "Hand-picked movie and TV catalogs, checked home releases and daily U.S. service charts.",
         "resources": ["catalog"], "types": ["movie", "series", STREAMING[2]],
         "catalogs": catalog_specs(),
     }
@@ -183,7 +204,7 @@ def main():
     outputs[DOCS / "manifest.json"] = manifest
     outputs[DOCS / "nuvio-collections.json"] = collections()
     publish_json(outputs)
-    print(f"Built {len(HOME) + len(FOLDER_TABS)} curated catalogs and one collection.")
+    print(f"Built {len(HOME) + len(FOLDER_TABS) + len(NEW_FOLDER_TABS)} curated catalogs and one collection.")
 
 
 if __name__ == "__main__":

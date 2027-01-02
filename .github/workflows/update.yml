@@ -27,10 +27,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Refresh Popular on Streaming
+      - name: Refresh Now in Theaters
+        continue-on-error: true
+        run: python theaters.py
+      - name: Refresh daily U.S. service charts
         continue-on-error: true
         run: python streaming.py
       - name: Rotate Home picks and refresh current catalogs
+        continue-on-error: true
         if: github.event_name != 'schedule' || github.event.schedule == '24 5 * * 1'
         run: python refresh.py
       - name: Commit catalog changes

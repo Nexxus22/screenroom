@@ -1,11 +1,12 @@
 """Render original folder covers and a cold-start Classic Home study."""
+import argparse
 import json
 from functools import lru_cache
 from io import BytesIO
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 import requests
 
-from build import DOCS, GENRES, HOME, ROOT, catalog_path
+from build import DOCS, GENRES, HOME, NEW_GENRES, ROOT, catalog_path
 
 INK = "#F7F5F3"
 FONT_URL = ("https://raw.githubusercontent.com/google/fonts/main/ofl/inter/"
@@ -18,12 +19,16 @@ PALETTES = {
     "thriller": ("#4F296A", "#8951AC", "#D59FEB", "#FFF4FF"),
     "sci-fi": ("#06567F", "#138EB5", "#78DEF9", "#EBFBFF"),
     "horror": ("#164B38", "#23825D", "#80D5A1", "#F3FFF5"),
+    "drama": ("#632F21", "#B56B3E", "#FFBD7B", "#FFF2E4"),
+    "romance": ("#821F42", "#C94C6F", "#FFA3AC", "#FFF3F5"),
+    "documentary": ("#214B4B", "#3F8282", "#A0DBCA", "#F1FFFB"),
 }
 
 
 BEAM_ANGLES = {
     "action": (435, 435), "comedy": (625, 353), "thriller": (730, 532),
     "sci-fi": (505, 398), "horror": (325, 339),
+    "drama": (410, 355), "romance": (645, 470), "documentary": (440, 540),
 }
 
 
@@ -120,18 +125,24 @@ def posters(slug, title, kind, y, selected=False):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--covers-only", action="store_true", help="Skip Home study mockups")
+    args = parser.parse_args()
     COVERS.mkdir(parents=True, exist_ok=True)
     with requests.Session() as session:
         font = load_fonts(session)
         covers = {}
-        for slug, title, _ in GENRES:
+        for slug, title, _ in GENRES + NEW_GENRES:
             path = COVERS / f"{slug}.jpg"
-            if slug in {"thriller", "horror"} or not path.exists():
+            if not path.exists():
                 cover = render_cover(font, title, PALETTES[slug], BEAM_ANGLES[slug])
                 cover.save(path, quality=89, subsampling=0, optimize=True)
             with Image.open(path) as image:
                 covers[slug] = image.copy()
-        browse = ("covers", "Browse by Genre", [slug for slug, _, _ in GENRES], 842, False)
+        if args.covers_only:
+            print(f"Ready: {len(covers)} landscape covers.")
+            return
+        browse = ("covers", "Browse by Genre", [slug for slug, _, _ in GENRES + NEW_GENRES][:5], 842, False)
         mockup(session, font, covers, [
             posters(*HOME[0], 134, True),
             posters(*HOME[1], 488),
@@ -142,7 +153,7 @@ def main():
             posters(*HOME[3], 488),
             browse,
         ], "mockup-2.jpg")
-    print("Rendered five landscape covers and two 1920 x 1080 Home mockups.")
+    print("Prepared eight landscape covers and rendered two 1920 x 1080 Home mockups.")
 
 
 if __name__ == "__main__":

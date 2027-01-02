@@ -1,4 +1,4 @@
-"""Rotate Home picks and refresh the two current catalogs together."""
+"""Rotate Home picks and refresh the home-release and legacy catalogs."""
 from datetime import date, datetime, timezone
 import json
 from math import log1p
@@ -154,6 +154,7 @@ def collect_series(today, seen):
 def collect_genre(genre, today):
     """Popular released movies in one genre, in Cinemeta's order."""
     selections = []
+    seen = set()
     for meta in fetch(f"/catalog/movie/top/genre={genre}.json")["metas"]:
         imdb_id = meta.get("id") or ""
         released = release_date(meta.get("released"))
@@ -164,29 +165,41 @@ def collect_genre(genre, today):
         except (TypeError, ValueError):
             continue
         if (re.fullmatch(r"tt\d{7,}", imdb_id) and imdb_id not in EXCLUDED
+                and meta.get("type") == "movie" and imdb_id not in seen
                 and meta.get("name") and year and released and released <= today
                 and rating >= 6 and not ADULT_TEXT.search(text)):
             selections.append(preview(imdb_id, meta["name"], "movie", int(year[0])))
+            seen.add(imdb_id)
     return selections
 
 
 def main():
     today = datetime.now(timezone.utc).date()
-    try:
-        seen = home_pool_ids()
-        pending = curated_catalogs(today)
-        movies = collect_movies(today, seen)
-        shows = collect_series(today, seen | {item["id"] for item in movies})
-        for (slug, _, kind), entries, minimum in zip(
-                FRESH, (movies, shows), (MOVIE_MIN_RESULTS, MIN_RESULTS)):
+    pending = curated_catalogs(today)
+    seen = home_pool_ids()
+    failed = False
+
+    def queue(slug, kind, minimum, collect):
+        nonlocal failed
+        try:
+            entries = collect()
             if len(entries) < minimum:
-                raise ValueError(f"{slug} had only {len(entries)} eligible titles")
+                raise ValueError(f"only {len(entries)} eligible titles")
             pending[catalog_path(kind, slug)] = {"metas": entries}
-        for slug, _, kind, genre in POPULAR:
-            entries = collect_genre(genre, today)
-            if len(entries) < MIN_RESULTS:
-                raise ValueError(f"{slug} had only {len(entries)} eligible titles")
-            pending[catalog_path(kind, slug)] = {"metas": entries}
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            print(f"{slug} refresh failed, previous catalog preserved: {exc}")
+            failed = True
+            return []
+        return entries
+
+    (movie_slug, _, movie_kind), (show_slug, _, show_kind) = FRESH
+    movies = queue(movie_slug, movie_kind, MOVIE_MIN_RESULTS, lambda: collect_movies(today, seen))
+    queue(show_slug, show_kind, MIN_RESULTS,
+          lambda: collect_series(today, seen | {item["id"] for item in movies}))
+    for slug, _, kind, genre in POPULAR:
+        queue(slug, kind, MIN_RESULTS, lambda: collect_genre(genre, today))
+
+    try:
         add_ratings(pending)
         changed = publish_json(pending)
     except (OSError, KeyError, TypeError, ValueError) as exc:
@@ -196,7 +209,7 @@ def main():
     for path, contents in pending.items():
         print(f"{path.stem}: {len(contents['metas'])} titles "
               f"({'updated' if path in changed else 'unchanged'})")
-    return 0
+    return int(failed)
 
 
 if __name__ == "__main__":
